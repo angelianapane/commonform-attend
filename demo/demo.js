@@ -1511,7 +1511,7 @@ function recordDialog(id) {
         "dl",
         { class: "definition" },
         h("div", null, h("dt", null, t("Work date")), h("dd", null, dayFull(r.day))),
-        h("div", null, h("dt", null, t("Clock in / out")), h("dd", null, timeOf(r.entered), " – ", timeOf(r.departed))),
+        h("div", null, h("dt", null, t("Clock in / out")), h("dd", null, timeOf(r.entered), " – ", r.departed ? timeOf(r.departed) : t("still clocked in"))),
         h("div", null, h("dt", null, t("Workplace")), h("dd", null, workplace(r), r.startMode === "office" ? " · " + state.org.office : "")),
         h("div", null, h("dt", null, t("Planned shift")), h("dd", null, r.plannedStart ? timeOf(r.plannedStart) + "–" + timeOf(r.plannedEnd) : t("None (non-working day)"))),
         h("div", null, h("dt", null, t("Policy snapshot")), h("dd", null, t("{g}-minute grace · {b}-minute unpaid break", { g: r.grace, b: r.rest }))),

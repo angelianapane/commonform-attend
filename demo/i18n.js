@@ -390,6 +390,7 @@ export const ID = {
   "Times use the organisation time zone, {zone}. The corrected clock-out cannot be in the future.":
     "Waktu memakai zona waktu organisasi, {zone}. Waktu pulang yang dikoreksi tidak boleh di masa depan.",
   "Attendance record": "Rekaman kehadiran",
+  "still clocked in": "masih masuk",
   "Clock in / out": "Masuk / pulang",
   "None (non-working day)": "Tidak ada (bukan hari kerja)",
   "Policy snapshot": "Kebijakan saat dicatat",
