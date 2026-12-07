@@ -2,6 +2,12 @@
 
 `demo/` is a static, browser-only showroom for Commonform Attend. It is not the attendance application. It has no server code, database, authentication, API routes, or environment variables. It is deployed separately as plain files.
 
+Live showroom: <https://commonform-attend-alpha-demo.vercel.app/> · [Portfolio gallery](portfolio/README.md)
+
+## Deployment
+
+The showroom deploys to its own Vercel project, which is connected to this repository. The project's root directory is `demo`, with no framework preset and no install or build command, so Vercel serves the files in `demo/` as they are and applies the headers in `demo/vercel.json`. Pushes to `main` update the public production URL. Other branches get preview deployments. The repository root, which holds the Next.js application, is never built in this project. Vercel's preview and production toolbars are turned off, because the strict CSP blocks their script anyway. The production URL is public. The self-hosted application is deployed separately, as the [deployment guide](deployment.md) describes.
+
 ## What it shows
 
 The page introduces the project and opens a sample workspace for the fictional organisation Alder Studio. Visitors can switch between an employee and an administrator, and between English and Indonesian. Every interaction changes one shared in-memory dataset:

@@ -6,9 +6,36 @@ Commonform Attend is a self-hosted attendance workspace for small organisations.
 
 > **v0.1.0-alpha · Synthetic-data evaluation.** This alpha is intended for isolated evaluation. Production HR use is outside its scope.
 
-![Commonform Attend administrator dashboard with synthetic data](docs/screenshots/dashboard.png)
+[![Live demo: try the interactive showroom](https://img.shields.io/badge/Live_demo-Try_the_showroom-20392E?style=for-the-badge)](https://commonform-attend-alpha-demo.vercel.app/)
+[![Licence: AGPL-3.0-only](https://img.shields.io/badge/Licence-AGPL--3.0--only-244F3E?style=for-the-badge)](LICENSE)
+[![Release: v0.1.0-alpha](https://img.shields.io/badge/Release-v0.1.0--alpha-617467?style=for-the-badge)](docs/release/v0.1.0-alpha.md)
 
-[Employee workspace on mobile](docs/screenshots/employee-mobile.png) · [Monthly report](docs/screenshots/report.png)
+## Live demo and portfolio
+
+| | |
+| --- | --- |
+| **Live interactive demo** | <https://commonform-attend-alpha-demo.vercel.app/> |
+| **Product screenshots** | [Showroom screenshots](docs/portfolio/README.md#showroom-screenshots) · [Self-hosted app screenshots](docs/portfolio/README.md#self-hosted-application-screenshots) |
+| **Portfolio gallery** | [docs/portfolio](docs/portfolio/README.md) · [Showroom notes](docs/portfolio/showroom-notes.md) |
+| **Documentation** | [Architecture](docs/architecture.md) · [Privacy](docs/privacy.md) · [Showroom](docs/demo.md) · [Verification](docs/verification.md) |
+| **Source code** | <https://github.com/angelianapane/commonform-attend-publication> |
+| **Installation guide** | [docs/installation.md](docs/installation.md) |
+
+The live demo is an **interactive, browser-only showroom** with a fictional organisation, Alder Studio. It has no server, database, sign-in or tracking. Everything you change stays in your browser tab and resets when you reload. The product itself is a **self-hosted attendance system**: you install it with PostgreSQL on infrastructure you control.
+
+[![Commonform Attend showroom dashboard with fictional Alder Studio data](docs/portfolio/screenshots/01-desktop-dashboard.png)](https://commonform-attend-alpha-demo.vercel.app/)
+
+### Gallery
+
+| | | |
+| --- | --- | --- |
+| [![Dashboard](docs/portfolio/screenshots/01-desktop-dashboard.png)](docs/portfolio/screenshots/01-desktop-dashboard.png)<br>[Dashboard](docs/portfolio/screenshots/01-desktop-dashboard.png) | [![Attendance register](docs/portfolio/screenshots/03-admin-register.png)](docs/portfolio/screenshots/03-admin-register.png)<br>[Attendance register](docs/portfolio/screenshots/03-admin-register.png) | [![Reports](docs/portfolio/screenshots/04-reports.png)](docs/portfolio/screenshots/04-reports.png)<br>[Monthly reports](docs/portfolio/screenshots/04-reports.png) |
+| [![Product introduction](docs/portfolio/screenshots/05-product-introduction.png)](docs/portfolio/screenshots/05-product-introduction.png)<br>[Product introduction](docs/portfolio/screenshots/05-product-introduction.png) | [![Attendance timeline](docs/portfolio/screenshots/06-desktop-attendance-timeline.png)](docs/portfolio/screenshots/06-desktop-attendance-timeline.png)<br>[Attendance timeline and history](docs/portfolio/screenshots/06-desktop-attendance-timeline.png) | [![Leave request](docs/portfolio/screenshots/07-leave-request-dialog.png)](docs/portfolio/screenshots/07-leave-request-dialog.png)<br>[Leave request](docs/portfolio/screenshots/07-leave-request-dialog.png) |
+| [![Attendance correction](docs/portfolio/screenshots/08-correction-request-dialog.png)](docs/portfolio/screenshots/08-correction-request-dialog.png)<br>[Attendance correction](docs/portfolio/screenshots/08-correction-request-dialog.png) | [![Request review](docs/portfolio/screenshots/09-admin-requests-review.png)](docs/portfolio/screenshots/09-admin-requests-review.png)<br>[Request review](docs/portfolio/screenshots/09-admin-requests-review.png) | [![Employees directory](docs/portfolio/screenshots/10-employees-directory.png)](docs/portfolio/screenshots/10-employees-directory.png)<br>[Employees directory](docs/portfolio/screenshots/10-employees-directory.png) |
+| [![Employee profile](docs/portfolio/screenshots/11-employee-profile.png)](docs/portfolio/screenshots/11-employee-profile.png)<br>[Employee profile](docs/portfolio/screenshots/11-employee-profile.png) | [![Policy settings](docs/portfolio/screenshots/12-policy-settings.png)](docs/portfolio/screenshots/12-policy-settings.png)<br>[Policy and privacy settings](docs/portfolio/screenshots/12-policy-settings.png) | [![Indonesian overview](docs/portfolio/screenshots/13-indonesian-overview.png)](docs/portfolio/screenshots/13-indonesian-overview.png)<br>[Indonesian overview](docs/portfolio/screenshots/13-indonesian-overview.png) |
+| [![Attendance record](docs/portfolio/screenshots/16-attendance-record-details.png)](docs/portfolio/screenshots/16-attendance-record-details.png)<br>[Attendance record details](docs/portfolio/screenshots/16-attendance-record-details.png) | [![Mobile attendance](docs/portfolio/screenshots/02-mobile-employee-attendance.png)](docs/portfolio/screenshots/02-mobile-employee-attendance.png)<br>[Mobile attendance](docs/portfolio/screenshots/02-mobile-employee-attendance.png) · [Mobile navigation](docs/portfolio/screenshots/15-mobile-navigation.png) | [![Indonesian requests on mobile](docs/portfolio/screenshots/14-mobile-indonesian-requests.png)](docs/portfolio/screenshots/14-mobile-indonesian-requests.png)<br>[Indonesian requests on mobile](docs/portfolio/screenshots/14-mobile-indonesian-requests.png) |
+
+The self-hosted application itself, with its synthetic seed: [administrator dashboard](docs/screenshots/dashboard.png) · [employee workspace on mobile, in Indonesian](docs/screenshots/employee-mobile.png) · [monthly report](docs/screenshots/report.png)
 
 ## Features
 
