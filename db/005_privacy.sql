@@ -1,0 +1,18 @@
+SET search_path TO attend,pg_catalog;
+ALTER TABLE identity ENABLE ROW LEVEL SECURITY;
+ALTER TABLE identity FORCE ROW LEVEL SECURITY;
+CREATE POLICY identity_tenant ON identity USING(home=nullif(current_setting('attend.tenant',true),'')::uuid);
+CREATE POLICY identity_email ON identity FOR SELECT USING(email=nullif(current_setting('attend.login_email',true),''));
+CREATE POLICY identity_invite ON identity FOR SELECT USING(invite_digest=nullif(current_setting('attend.invite',true),''));
+ALTER TABLE session ENABLE ROW LEVEL SECURITY;
+ALTER TABLE session FORCE ROW LEVEL SECURITY;
+CREATE POLICY session_scope ON session USING(tenant=nullif(current_setting('attend.tenant',true),'')::uuid);
+CREATE POLICY session_lookup ON session FOR SELECT USING(digest=nullif(current_setting('attend.session',true),''));
+CREATE POLICY session_logout ON session FOR DELETE USING(digest=nullif(current_setting('attend.session',true),''));
+CREATE TABLE erasure(tenant uuid NOT NULL,id uuid NOT NULL,person uuid NOT NULL,state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','approved','declined')),created timestamptz DEFAULT now(),PRIMARY KEY(tenant,id),FOREIGN KEY(tenant,person) REFERENCES member);
+CREATE UNIQUE INDEX one_erasure ON erasure(tenant,person) WHERE state='pending';
+ALTER TABLE erasure ENABLE ROW LEVEL SECURITY;
+ALTER TABLE erasure FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_scope ON erasure USING(tenant=nullif(current_setting('attend.tenant',true),'')::uuid);
+GRANT SELECT,INSERT,UPDATE ON erasure TO attend_runtime;
+GRANT DELETE ON attendance,request TO attend_runtime;

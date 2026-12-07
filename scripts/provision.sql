@@ -1,0 +1,2 @@
+\getenv web_password WEB_PASSWORD
+CREATE ROLE attend_web LOGIN NOBYPASSRLS NOSUPERUSER NOCREATEROLE PASSWORD :'web_password';

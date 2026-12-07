@@ -1,0 +1,61 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main, "feat/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Test production build with synthetic PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run db:local > db.log 2>&1 &
+          db_pid=$!
+          trap 'kill "$db_pid" "${web_pid:-}" 2>/dev/null || true' EXIT
+          for attempt in {1..60}; do
+            grep -q 'Local synthetic database ready' db.log && break
+            if ! kill -0 "$db_pid" 2>/dev/null; then cat db.log; exit 1; fi
+            sleep 1
+          done
+          grep -q 'Local synthetic database ready' db.log || { cat db.log; exit 1; }
+          node --env-file=.local/env --experimental-strip-types scripts/demo.ts
+          node --env-file=.local/env node_modules/vitest/vitest.mjs run
+          HOSTNAME=127.0.0.1 node --env-file=.local/env .next/standalone/server.js > web.log 2>&1 &
+          web_pid=$!
+          for attempt in {1..30}; do
+            curl -fsS http://127.0.0.1:3000/ -o /dev/null && break
+            if ! kill -0 "$web_pid" 2>/dev/null; then cat web.log; exit 1; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000/ -o /dev/null || { cat web.log; exit 1; }
+          node --env-file=.local/env node_modules/@playwright/test/cli.js test
+
+  compose-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Clean Docker Compose installation and recovery
+        run: bash scripts/test-compose.sh

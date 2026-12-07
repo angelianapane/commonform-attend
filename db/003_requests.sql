@@ -1,0 +1,10 @@
+SET search_path TO attend,pg_catalog;
+CREATE TABLE leave_category(tenant uuid REFERENCES organisation,id uuid NOT NULL,name text NOT NULL,annual_days integer NOT NULL CHECK(annual_days BETWEEN 0 AND 366),PRIMARY KEY(tenant,id),UNIQUE(tenant,name));
+CREATE TABLE request(tenant uuid NOT NULL,id uuid NOT NULL,person uuid NOT NULL,kind text NOT NULL CHECK(kind IN ('leave','correction')),note text NOT NULL,category uuid,first_day date,last_day date,entry uuid,new_in timestamptz,new_out timestamptz,state text NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','approved','declined')),created timestamptz NOT NULL DEFAULT now(),reviewer uuid,PRIMARY KEY(tenant,id),FOREIGN KEY(tenant,person) REFERENCES member,FOREIGN KEY(tenant,category) REFERENCES leave_category,FOREIGN KEY(tenant,entry) REFERENCES attendance, CHECK((kind='leave' AND category IS NOT NULL AND first_day IS NOT NULL AND last_day>=first_day AND last_day IS NOT NULL) OR (kind='correction' AND entry IS NOT NULL AND new_in IS NOT NULL AND new_out IS NOT NULL AND new_out>new_in)));
+ALTER TABLE leave_category ENABLE ROW LEVEL SECURITY;
+ALTER TABLE leave_category FORCE ROW LEVEL SECURITY;
+ALTER TABLE request ENABLE ROW LEVEL SECURITY;
+ALTER TABLE request FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_scope ON leave_category USING(tenant=nullif(current_setting('attend.tenant',true),'')::uuid);
+CREATE POLICY tenant_scope ON request USING(tenant=nullif(current_setting('attend.tenant',true),'')::uuid);
+GRANT SELECT,INSERT,UPDATE ON leave_category,request TO attend_runtime;

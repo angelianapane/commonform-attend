@@ -1,0 +1,37 @@
+services:
+  database:
+    image: postgres:18-bookworm
+    environment:
+      POSTGRES_DB: attend
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a random PostgreSQL operator password}
+      WEB_PASSWORD: ${WEB_PASSWORD:?Set a distinct random web password}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./scripts/provision.sql:/docker-entrypoint-initdb.d/10-web.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d attend"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build: {context: ., target: build}
+    depends_on: {database: {condition: service_healthy}}
+    environment:
+      MIGRATION_DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@database:5432/attend
+    command: ["node","scripts/migrate.mjs"]
+  grant:
+    image: postgres:18-bookworm
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    command: ["psql","-h","database","-U","postgres","-d","attend","-v","ON_ERROR_STOP=1","-c","GRANT attend_runtime TO attend_web"]
+  web:
+    build: {context: ., target: web}
+    depends_on: {grant: {condition: service_completed_successfully}}
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      DATABASE_URL: postgresql://attend_web:${WEB_PASSWORD}@database:5432/attend
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      REGISTRATION_KEY: ${REGISTRATION_KEY:?Set a random registration key}
+volumes:
+  postgres-data:

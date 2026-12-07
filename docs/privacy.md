@@ -1,0 +1,9 @@
+# Privacy
+
+A default workspace records an account name and email, department and role where applicable, shift times, and selected work modes. Optional GPS and photo checks start disabled. The app obtains location only after an explicit action on an office punch. Coordinates are validated against the configured radius and accuracy threshold, then discarded. Photos are captured through the browser interface, re-encoded, and stored privately with an expiry. Browser capture is a workflow control. It cannot attest that a client supplied a live or authentic image. The application has no facial recognition or continuous location tracking.
+
+Choose manual review when you decline device access, lack a device, or cannot provide reliable evidence. Owners, administrators and HR can review submitted photos. Employees can view their own unexpired evidence. Successful evidence views and data exports are audited. Use HTTPS for the deployment and restrict access to logs and encrypted backups.
+
+The personal JSON export contains personal attendance, account and request data plus authenticated download paths for unexpired evidence. A non-owner can submit an erasure request for owner review. Approval removes their attendance, evidence and pending or historical requests, revokes access and replaces identifying account fields. A pseudonymous member record and audit references remain. Backups expire on the host's documented schedule. Owners' own erasure and complete tenant removal require operator assistance.
+
+Default photo retention is 7 days and default attendance retention is 730 days. Changing photo retention governs new submissions. Expired photo access is denied immediately, and scheduled cleanup removes bytes. Leave in the current year is preserved for balance calculations. Establish a policy for audit history, retained backups and any necessary exceptions before inviting real employees.

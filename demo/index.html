@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commonform Attend | Interactive alpha demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header><strong>Commonform</strong><span>Attend</span><a href="#sample">Sample register</a></header>
+  <main>
+    <p class="meta">Alder Studio · Synthetic demo</p>
+    <h1>Attendance overview</h1>
+    <p>Try clocking in and out as a fictional employee. This page resets when you reload.</p>
+    <section class="workspace" aria-labelledby="status">
+      <p class="meta">My attendance</p>
+      <h2 id="status" aria-live="polite">Ready to clock in?</h2>
+      <label for="arrangement">Work arrangement</label>
+      <select id="arrangement"><option>Office</option><option>Remote</option><option>Field</option></select>
+      <button id="punch" type="button">Clock in</button>
+      <button id="reset" type="button" class="secondary">Reset demo</button>
+      <p id="receipt" role="status">Camera and location are off. This demo has no accounts or shared records.</p>
+    </section>
+    <section aria-labelledby="sample">
+      <h2 id="sample">Sample register</h2>
+      <div class="table" tabindex="0" role="region" aria-label="Sample register"><table>
+        <thead><tr><th scope="col">Employee</th><th scope="col">Work arrangement</th><th scope="col">Clock in</th><th scope="col">Clock out</th></tr></thead>
+        <tbody id="register">
+          <tr><th scope="row">River Wren</th><td>Office</td><td>09:00</td><td>17:00</td></tr>
+          <tr><th scope="row">Eden Moss</th><td>Remote</td><td>09:04</td><td>17:05</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+  </main>
+  <footer>Time matters. People matter more.</footer>
+</body>
+</html>
