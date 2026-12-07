@@ -864,6 +864,7 @@ function attendance() {
     h(
       "div",
       { class: "grid attendance-grid" },
+      punchCard(),
       h(
         "section",
         { class: "card profile", "aria-labelledby": "profile-title" },
@@ -882,7 +883,6 @@ function attendance() {
         ),
         h("p", { class: "date-line" }, icon("calendar"), dayFull(day)),
       ),
-      punchCard(),
     ),
     h(
       "section",
