@@ -25,7 +25,7 @@ With Docker and Compose v2, create an untracked `.env` in the repository. Set di
 docker compose up --build
 ```
 
-Open <http://localhost:3000> and register a synthetic organisation with your registration key. To try the seeded Alder Studio workspace or run without Docker, follow the [installation guide](docs/installation.md). The [isolated demo](demo/) is a separate browser-only illustration. Each page keeps its own disposable attendance state.
+Open <http://localhost:3000> and register a synthetic organisation with your registration key. To try the seeded Alder Studio workspace or run without Docker, follow the [installation guide](docs/installation.md). The [interactive showroom](docs/demo.md) in `demo/` is a separate, static, browser-only illustration with fictional data. Each page keeps its own disposable attendance state.
 
 ## Architecture and privacy
 

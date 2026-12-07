@@ -21,6 +21,6 @@ The PostgreSQL tests exercised cross-tenant reads and writes, unscoped reads, ro
 
 ## Remaining verification
 
-A clean PostgreSQL 18 Docker Compose installation and second-cluster backup/restore passed on GitHub Actions. A standalone static Vercel demo is separate from the application database. The managed Vercel–Supabase app deployment path and real-device verification remain pending. Browser accessibility testing covered two screens and does not replace keyboard, screen-reader, or broader user testing.
+A clean PostgreSQL 18 Docker Compose installation and second-cluster backup/restore passed on GitHub Actions. A standalone static Vercel [showroom](demo.md) is separate from the application database; its own browser suite checks headers, in-memory state and axe WCAG 2.1 AA rules on every view. The managed Vercel–Supabase app deployment path and real-device verification remain pending. Browser accessibility testing covered two screens and does not replace keyboard, screen-reader, or broader user testing.
 
 The repository remains private pending IP clearance and a licence decision. Native image dependencies require a packaging review before distribution.
