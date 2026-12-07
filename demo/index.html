@@ -3,36 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Commonform Attend | Interactive alpha demo</title>
+  <title>Commonform Attend · Self-hosted attendance for small organisations</title>
+  <meta name="description" content="An interactive, browser-only showroom for Commonform Attend v0.1.0-alpha, a self-hosted, open-source attendance workspace. Synthetic data only.">
+  <meta name="theme-color" content="#20392e">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <script defer src="demo.js"></script>
+  <script type="module" src="demo.js"></script>
 </head>
 <body>
-  <header><strong>Commonform</strong><span>Attend</span><a href="#sample">Sample register</a></header>
-  <main>
-    <p class="meta">Alder Studio · Synthetic demo</p>
-    <h1>Attendance overview</h1>
-    <p>Try clocking in and out as a fictional employee. This page resets when you reload.</p>
-    <section class="workspace" aria-labelledby="status">
-      <p class="meta">My attendance</p>
-      <h2 id="status" aria-live="polite">Ready to clock in?</h2>
-      <label for="arrangement">Work arrangement</label>
-      <select id="arrangement"><option>Office</option><option>Remote</option><option>Field</option></select>
-      <button id="punch" type="button">Clock in</button>
-      <button id="reset" type="button" class="secondary">Reset demo</button>
-      <p id="receipt" role="status">Camera and location are off. This demo has no accounts or shared records.</p>
-    </section>
-    <section aria-labelledby="sample">
-      <h2 id="sample">Sample register</h2>
-      <div class="table" tabindex="0" role="region" aria-label="Sample register"><table>
-        <thead><tr><th scope="col">Employee</th><th scope="col">Work arrangement</th><th scope="col">Clock in</th><th scope="col">Clock out</th></tr></thead>
-        <tbody id="register">
-          <tr><th scope="row">River Wren</th><td>Office</td><td>09:00</td><td>17:00</td></tr>
-          <tr><th scope="row">Eden Moss</th><td>Remote</td><td>09:04</td><td>17:05</td></tr>
-        </tbody>
-      </table></div>
-    </section>
-  </main>
-  <footer>Time matters. People matter more.</footer>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-mark" viewBox="0 0 30 32"><path d="M0 7a7 7 0 0 1 7-7h21v1a7 7 0 0 1-7 7H0z"/><path d="M0 17a7 7 0 0 1 7-7h15v1a7 7 0 0 1-7 7H0z"/><path d="M0 27a7 7 0 0 1 7-7h8v1a7 7 0 0 1-7 7H0z"/></symbol>
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="8" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 6"/><path d="M17.5 14.8c1.6.6 2.6 2.2 3 4.7"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+      <symbol id="i-register" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M9 9.5v10"/></symbol>
+      <symbol id="i-requests" viewBox="0 0 24 24"><path d="M5.5 4.5h13v15h-13z"/><path d="M8.5 9l1.5 1.5L13 7.5M8.5 15h7"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5l2.5-8h12l2.5 8v5h-17z"/><path d="M3.5 13.5h5l1 2h5l1-2h5"/></symbol>
+      <symbol id="i-reports" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16.5v-5M12 16.5v-10M17 16.5v-7"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M5 15l4.5-4.5 3.5 3 6-6.5"/><path d="M15 7h4v4"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M10 6.5l5.5 5.5-5.5 5.5"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14 6.5L8.5 12l5.5 5.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13.5M13.5 7l5 5-5 5"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M9.5 5.5h-4v13h13v-4"/><path d="M13.5 4.5h6v6M19.5 4.5L11 13"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.3"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v6L5 18.5a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2l-5.5-9v-6"/><path d="M7.5 14.5h9"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.5v5.5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5s1.1-6.1 3.4-8.5z"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13.5 14-14 0 9-5.5 14-14 14z"/><path d="M5 19l7-7"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4.5 19.5h15"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8.5v-5h10v5M7 16.5H4.5v-8h15v8H17"/><path d="M7 13.5h10v7H7z"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 19l1-4.5L15.5 5a2 2 0 0 1 3 3L9 17.5z"/><path d="M13.5 7l3 3"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></symbol>
+      <symbol id="i-login" viewBox="0 0 24 24"><path d="M13.5 4.5h5v15h-5"/><path d="M4 12h10.5M10.5 8l4 4-4 4"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10.5 4.5h-5v15h5"/><path d="M9 12h11M16 8l4 4-4 4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+      <symbol id="i-collapse" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M9 4.5v15M15.5 9.5L13 12l2.5 2.5"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M9 4.5v15M13 9.5l2.5 2.5-2.5 2.5"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><path d="M4.5 20V5.5l8-2v16.5M12.5 8.5h7V20M3 20h18"/><path d="M7.5 8.5h2M7.5 12h2M7.5 15.5h2M15.5 12h1.5M15.5 15.5h1.5"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 20.5s6-5.4 6-10.5a6 6 0 0 0-12 0c0 5.1 6 10.5 6 10.5z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+    </g>
+  </svg>
+  <div id="root">
+    <noscript>
+      <div class="noscript">
+        <p><strong>Commonform Attend</strong> — self-hosted, open-source attendance for small organisations. AGPL-3.0-only. Release v0.1.0-alpha (early alpha, synthetic-data evaluation only).</p>
+        <p>This interactive showroom needs JavaScript. It runs entirely in your browser with fictional data and makes no network requests.</p>
+        <p><a href="https://github.com/angelianapane/commonform-attend-publication">View the source on GitHub</a></p>
+      </div>
+    </noscript>
+  </div>
+  <div id="toast" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="print-area" class="print-area" aria-hidden="true"></div>
 </body>
 </html>
