@@ -2,7 +2,11 @@
 
 **Time matters. People matter more.**
 
-Commonform Attend is a self-hosted attendance workspace for small organisations. Teams can record office, remote and field work, review times and manage attendance policies in English or Indonesian.
+Commonform Attend is an **open-source, self-hosted employee attendance and time tracking system** for small organisations. It brings together clock-in and clock-out, shift management, leave requests, attendance corrections, and HR reporting for office, remote, and field teams.
+
+Built with Next.js and PostgreSQL, it supports multiple organisations, role-based access, and English and Indonesian interfaces. Photo and location checks are optional and disabled by default, so organisations can evaluate attendance workflows without making surveillance the default.
+
+*Bahasa Indonesia: aplikasi absensi karyawan open source yang dapat di-host sendiri, dengan pencatatan presensi, pengaturan shift, pengajuan cuti, dan laporan kehadiran.*
 
 > **v0.1.0-alpha · Synthetic-data evaluation.** This alpha is intended for isolated evaluation. Production HR use is outside its scope.
 
